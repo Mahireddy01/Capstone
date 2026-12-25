@@ -1,0 +1,16 @@
+{
+  "name": "day-24-typescript",
+  "version": "1.0.0",
+  "description": "- src/1-basics.ts: variables, data types, arrays, functions, loops and conditions. - src/2-oop.ts: classes, constructors, methods, inheritance, interfaces and an array of objects.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "typescript": "^7.1.2"
+  }
+}
