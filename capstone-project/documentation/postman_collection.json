@@ -1,0 +1,260 @@
+{
+  "info": {
+    "name": "Online Examination System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "adminPassword",
+      "value": ""
+    },
+    {
+      "key": "userPassword",
+      "value": ""
+    },
+    {
+      "key": "facultyId",
+      "value": "2"
+    },
+    {
+      "key": "courseId",
+      "value": "1"
+    },
+    {
+      "key": "examId",
+      "value": "1"
+    },
+    {
+      "key": "questionId",
+      "value": "1"
+    },
+    {
+      "key": "attemptId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 Without login (401)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/courses"
+      }
+    },
+    {
+      "name": "02 Login admin",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"admin@exam.com\", \"password\": \"{{adminPassword}}\"}"
+        }
+      }
+    },
+    {
+      "name": "03 Add faculty (note its id)",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/students/faculty",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Ravi\", \"email\": \"ravi@exam.com\", \"password\": \"{{userPassword}}\"}"
+        }
+      }
+    },
+    {
+      "name": "04 Create course",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/courses",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"code\":\"CS101\",\"title\":\"Java\",\"facultyId\":{{facultyId}},\"facultyName\":\"Ravi\"}"
+        }
+      }
+    },
+    {
+      "name": "05 Login faculty",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"ravi@exam.com\", \"password\": \"{{userPassword}}\"}"
+        }
+      }
+    },
+    {
+      "name": "06 Create exam",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/exams",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"courseId\":{{courseId}},\"title\":\"Java Basics\",\"durationMinutes\":10,\"passPercent\":40}"
+        }
+      }
+    },
+    {
+      "name": "07 Add question",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/exams/{{examId}}/questions",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"text\": \"Which keyword creates an object?\", \"optionA\": \"new\", \"optionB\": \"make\", \"optionC\": \"create\", \"optionD\": \"object\", \"correctOption\": \"A\", \"marks\": 5}"
+        }
+      }
+    },
+    {
+      "name": "08 Register student",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/auth/register",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Kiran\", \"email\": \"kiran@exam.com\", \"password\": \"{{userPassword}}\"}"
+        }
+      }
+    },
+    {
+      "name": "09 Login student",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"kiran@exam.com\", \"password\": \"{{userPassword}}\"}"
+        }
+      }
+    },
+    {
+      "name": "10 Student creates course (403)",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/courses",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"code\": \"X\", \"title\": \"X\", \"facultyId\": 1, \"facultyName\": \"X\"}"
+        }
+      }
+    },
+    {
+      "name": "11 Enroll",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/courses/{{courseId}}/enroll"
+      }
+    },
+    {
+      "name": "12 Start exam",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/marks/attempts",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"examId\":{{examId}}}"
+        }
+      }
+    },
+    {
+      "name": "13 Submit exam",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/marks/attempts/{{attemptId}}/submit",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"answers\":{\"{{questionId}}\":\"A\"}}"
+        }
+      }
+    },
+    {
+      "name": "14 My results",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/marks/results"
+      }
+    },
+    {
+      "name": "15 My notifications",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/notifications"
+      }
+    },
+    {
+      "name": "16 Logout",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/auth/logout"
+      }
+    }
+  ]
+}
